@@ -8,34 +8,30 @@ public class RoomController : MonoBehaviour
     public TMP_InputField roomCodeInput;
 
     [Header("Selections")]
-    public string selectedClass = "";
-    public string selectedSubject = "";
+    public string selectedSubject = ""; // Lưu chuyên đề Toán đang chọn
 
     private bool isRoomCreated = false;
 
-    public void SelectClass(string className)
-    {
-        selectedClass = className;
-        Debug.Log("Đã chọn: " + selectedClass);
-    }
-
+    // Hàm này dùng để gắn vào sự kiện OnClick của 6 nút chuyên đề Toán
     public void SelectSubject(string subjectName)
     {
         selectedSubject = subjectName;
-        Debug.Log("Đã chọn: " + selectedSubject);
+        Debug.Log("Đã chọn chuyên đề Toán: " + selectedSubject);
     }
 
     public void OnBtnCreateRoomClicked()
     {
         string roomCode = roomCodeInput != null ? roomCodeInput.text.Trim() : "";
+
         if (string.IsNullOrEmpty(roomCode))
         {
             Debug.LogWarning("Ê, chưa nhập mã code phòng kìa!");
             return;
         }
-        if (string.IsNullOrEmpty(selectedClass) || string.IsNullOrEmpty(selectedSubject))
+
+        if (string.IsNullOrEmpty(selectedSubject))
         {
-            Debug.LogWarning("Vui lòng chọn đủ Lớp và Môn học!");
+            Debug.LogWarning("Vui lòng chọn 1 chuyên đề Toán trước khi tạo phòng!");
             return;
         }
 
@@ -44,7 +40,8 @@ public class RoomController : MonoBehaviour
             NetworkManager.Instance.OnMessageReceived -= HandleServerResponse;
             NetworkManager.Instance.OnMessageReceived += HandleServerResponse;
 
-            string packet = $"CREATE_ROOM:{roomCode}:{selectedClass}:{selectedSubject}";
+            // Gói tin gửi lên TCP Server: CREATE_ROOM:MãPhòng:ChuyênĐề
+            string packet = $"CREATE_ROOM:{roomCode}:{selectedSubject}";
             NetworkManager.Instance.SendPacket(packet);
             Debug.Log($"[Gửi Server] {packet}");
         }
@@ -53,17 +50,22 @@ public class RoomController : MonoBehaviour
             Debug.LogError("NetworkManager.Instance is null!");
         }
     }
-    
+
     public void OnBtnJoinRoomClicked()
     {
         string roomCode = roomCodeInput != null ? roomCodeInput.text.Trim() : "";
+        if (string.IsNullOrEmpty(roomCode))
+        {
+            Debug.LogWarning("Chưa nhập mã phòng để vào kìa!");
+            return;
+        }
 
         if (NetworkManager.Instance != null)
         {
             NetworkManager.Instance.OnMessageReceived -= HandleServerResponse;
             NetworkManager.Instance.OnMessageReceived += HandleServerResponse;
 
-            string packet = $"JOIN_ROOM:{roomCode}"; 
+            string packet = $"JOIN_ROOM:{roomCode}";
             NetworkManager.Instance.SendPacket(packet);
             Debug.Log($"[Gửi Server] {packet}");
         }

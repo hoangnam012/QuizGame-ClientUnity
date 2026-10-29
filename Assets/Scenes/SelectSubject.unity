@@ -551,7 +551,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomController
   roomCodeInput: {fileID: 1286863648}
-  selectedClass: 
   selectedSubject: 
 --- !u!4 &1110119923
 Transform:
