@@ -9,6 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/LoginScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/Scenes/SignUp.unity
+    guid: d288e83b37693da409a2f1b3ac91217e
+  - enabled: 1
+    path: Assets/Scenes/Login.unity
+    guid: 3123645c245274944a3337f9474beb1b
+  - enabled: 1
     path: Assets/Scenes/SelectSubject.unity
     guid: 3a72db824eeb15c4dba6b0b6d873316d
   - enabled: 1
@@ -20,8 +26,8 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/QuestionScene.unity
     guid: 6777a09ca8be0354ba297854f8a00e50
-  - enabled: 0
-    path: Assets/Scenes/LoadingScene.unity
+  - enabled: 1
+    path: Assets/Scenes/CreateQuestion.unity
     guid: f86d9b333773ff64c9b1958fab5358f1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

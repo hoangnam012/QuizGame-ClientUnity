@@ -17,6 +17,16 @@ public class LoginController : MonoBehaviour
         string serverIP = serverInput.text.Trim();
 
         PlayerPrefs.SetString("Username", playerName);
+        PlayerPrefs.DeleteKey("TeacherId");
+        PlayerPrefs.DeleteKey("TeacherUsername");
+        if (NetworkManager.Instance != null)
+        {
+            NetworkManager.Instance.CurrentUsername = playerName;
+            NetworkManager.Instance.TeacherId = 0;
+            NetworkManager.Instance.TeacherUsername = string.Empty;
+            NetworkManager.Instance.TeacherAvatarIndex = 0;
+            NetworkManager.Instance.TeacherAvatarSprite = null;
+        }
         if (string.IsNullOrEmpty(playerName))
         {
             Debug.LogWarning("Chưa nhập tên kìa ông ơi!");

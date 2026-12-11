@@ -9,12 +9,27 @@ public class NetworkManager : MonoBehaviour
 {
     public static NetworkManager Instance;
 
+    public string CurrentUsername { get; set; }
+    public string CurrentRoomPin { get; set; }
+    public int TeacherId { get; set; }
+    public string TeacherUsername { get; set; }
+    public int TeacherAvatarIndex { get; set; }
+    public Sprite TeacherAvatarSprite { get; set; }
+    public bool IsConnected => _isConnected;
+
     private TcpClient _client;
     private NetworkStream _stream;
     private CancellationTokenSource _cancelToken;
     private bool _isConnected = false;
 
     public event Action<string> OnMessageReceived;
+
+    public static NetworkManager EnsureInstance()
+    {
+        if (Instance != null) return Instance;
+        GameObject go = new GameObject("NetworkManager");
+        return go.AddComponent<NetworkManager>();
+    }
 
     private void Awake()
     {
@@ -29,9 +44,9 @@ public class NetworkManager : MonoBehaviour
         }
     }
 
-    public async void ConnectToServer(string ip, int port)
+    public async Task<bool> ConnectToServerAsync(string ip, int port)
     {
-        if (_isConnected) return;
+        if (_isConnected) return true;
 
         try
         {
@@ -43,11 +58,18 @@ public class NetworkManager : MonoBehaviour
 
             Debug.Log($"[TCP] Đã kết nối tới Server {ip}:{port}");
             _ = Task.Run(() => ListenForMessages(_cancelToken.Token));
+            return true;
         }
         catch (Exception e)
         {
             Debug.LogError($"[TCP] Lỗi kết nối tới {ip}:{port} - {e.Message}");
+            return false;
         }
+    }
+
+    public async void ConnectToServer(string ip, int port)
+    {
+        await ConnectToServerAsync(ip, port);
     }
 
     public void SendPacket(string message)
@@ -69,7 +91,7 @@ public class NetworkManager : MonoBehaviour
 
     private async Task ListenForMessages(CancellationToken token)
     {
-        byte[] buffer = new byte[1024];
+        byte[] buffer = new byte[4096];
 
         while (_isConnected && !token.IsCancellationRequested)
         {
@@ -100,6 +122,31 @@ public class NetworkManager : MonoBehaviour
                 Disconnect();
             }
         }
+    }
+
+    public void LogoutTeacher()
+    {
+        if (_isConnected && !string.IsNullOrEmpty(CurrentRoomPin))
+        {
+            string uname = !string.IsNullOrEmpty(TeacherUsername) ? TeacherUsername : CurrentUsername;
+            SendPacket($"LEAVE_ROOM:{CurrentRoomPin}:{uname}");
+        }
+
+        TeacherId = 0;
+        TeacherUsername = string.Empty;
+        TeacherAvatarIndex = 0;
+        TeacherAvatarSprite = null;
+        CurrentUsername = string.Empty;
+        CurrentRoomPin = string.Empty;
+
+        PlayerPrefs.DeleteKey("TeacherId");
+        PlayerPrefs.DeleteKey("TeacherUsername");
+        PlayerPrefs.DeleteKey("TeacherAvatarIndex");
+        PlayerPrefs.DeleteKey("CurrentRoomPIN");
+        PlayerPrefs.DeleteKey("Username");
+        PlayerPrefs.Save();
+
+        Disconnect();
     }
 
     public void Disconnect()

@@ -103,7 +103,12 @@ public class RoomController : MonoBehaviour
 
             if (roomCodeInput != null)
             {
-                PlayerPrefs.SetString("CurrentRoomPIN", roomCodeInput.text.Trim());
+                string pin = roomCodeInput.text.Trim();
+                PlayerPrefs.SetString("CurrentRoomPIN", pin);
+                if (NetworkManager.Instance != null)
+                {
+                    NetworkManager.Instance.CurrentRoomPin = pin;
+                }
             }
 
             SceneManager.LoadScene("MainScene");

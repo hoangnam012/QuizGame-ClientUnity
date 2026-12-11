@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -48,6 +50,7 @@ public class LobbyController : MonoBehaviour
 
     // --- BIẾN QUẢN LÝ THỜI GIAN VÀ ĐÁP ÁN ---
     private float currentTimer = 0f;
+    private float currentTimerDuration = 10f;
     private bool isTimerRunning = false;
     private bool hasAnswerResult = false;
     private int correctIndexToReveal = -1;
@@ -56,15 +59,26 @@ public class LobbyController : MonoBehaviour
     [Header("Khung Bạn Bè Online")]
     public GameObject panelOnlineList;
 
+    [Header("Hiển thị Giáo viên (UserObject)")]
+    public GameObject teacherUserObject;
+    public TMP_Text teacherNameText;
+    public Sprite[] teacherAvatarOptions;
+
     void Start()
     {
-        currentRoomCode = PlayerPrefs.GetString("CurrentRoomPIN", "000000");
-        myUsername = PlayerPrefs.GetString("Username", "Unknown");
+        currentRoomCode = !string.IsNullOrEmpty(NetworkManager.Instance?.CurrentRoomPin)
+            ? NetworkManager.Instance.CurrentRoomPin
+            : PlayerPrefs.GetString("CurrentRoomPIN", "000000");
+        myUsername = !string.IsNullOrEmpty(NetworkManager.Instance?.CurrentUsername)
+            ? NetworkManager.Instance.CurrentUsername
+            : PlayerPrefs.GetString("Username", "Unknown");
 
         if (txtJoinCode != null)
         {
             txtJoinCode.text = currentRoomCode;
         }
+
+        UpdateTeacherBadge();
 
 
         NetworkManager.Instance.OnMessageReceived += HandleServerMessage;
@@ -176,7 +190,7 @@ public class LobbyController : MonoBehaviour
                 isTimerRunning = false;
             }
 
-            if (timerSlider != null) timerSlider.value = currentTimer / 10f;
+            if (timerSlider != null) timerSlider.value = currentTimerDuration > 0f ? currentTimer / currentTimerDuration : 0f;
             if (txtTimer != null) txtTimer.text = Mathf.CeilToInt(currentTimer).ToString();
             if (txtLeaderboardTimer != null) txtLeaderboardTimer.text = Mathf.CeilToInt(currentTimer).ToString();
         }
@@ -198,13 +212,20 @@ public class LobbyController : MonoBehaviour
             if (panelLeaderboard != null) panelLeaderboard.SetActive(false);
             if (panelQuestion != null) panelQuestion.SetActive(true);
 
-            currentTimer = 10f;
+            string[] qData = pendingQuestionData.Split('|');
+            float questionSeconds = 10f;
+            if (qData.Length >= 7 && float.TryParse(qData[6].Trim(), out float parsedSeconds) && parsedSeconds > 0f)
+            {
+                questionSeconds = parsedSeconds;
+            }
+
+            currentTimerDuration = questionSeconds;
+            currentTimer = questionSeconds;
             isTimerRunning = true;
             mySelectedAnswerIndex = -1;
 
             ResetAnswerButtons();
 
-            string[] qData = pendingQuestionData.Split('|');
             if (qData.Length >= 6)
             {
                 if (txtQuestion != null) txtQuestion.text = qData[0];
@@ -230,6 +251,7 @@ public class LobbyController : MonoBehaviour
             if (panelQuestion != null) panelQuestion.SetActive(false);
             if (panelLeaderboard != null) panelLeaderboard.SetActive(true);
 
+            currentTimerDuration = 5f;
             currentTimer = 5f;
             isTimerRunning = true;
 
@@ -343,6 +365,12 @@ public class LobbyController : MonoBehaviour
             TMP_Text nameText = newRow.transform.Find("TxtName")?.GetComponent<TMP_Text>();
             if (nameText != null) nameText.text = pName;
 
+            Image rowAvatar = newRow.transform.Find("Avatar")?.GetComponent<Image>();
+            if (rowAvatar != null && IsCurrentTeacherRow(pName))
+            {
+                ApplyTeacherAvatarToImage(rowAvatar);
+            }
+
             TMP_Text rankText = newRow.transform.Find("TxtRank")?.GetComponent<TMP_Text>();
             if (rankText != null) rankText.text = (i + 1).ToString();
 
@@ -363,6 +391,86 @@ public class LobbyController : MonoBehaviour
         {
             // Tự động căn chỉnh lại Layout cho chuẩn số lượng 50 người
             LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
+        }
+    }
+
+    public void OnBtnTeacherLogoutClicked()
+    {
+        if (NetworkManager.Instance != null)
+        {
+            NetworkManager.Instance.LogoutTeacher();
+        }
+        SceneManager.LoadScene("LoginScene");
+    }
+
+    private void UpdateTeacherBadge()
+    {
+        bool isTeacher = NetworkManager.Instance != null
+            ? NetworkManager.Instance.TeacherId > 0
+            : PlayerPrefs.GetInt("TeacherId", 0) > 0;
+
+        if (teacherUserObject == null)
+        {
+            teacherUserObject = GameObject.Find("UserObject");
+        }
+
+        if (teacherUserObject == null) return;
+
+        teacherUserObject.SetActive(isTeacher);
+        if (!isTeacher) return;
+
+        string teacherName = !string.IsNullOrEmpty(NetworkManager.Instance?.TeacherUsername)
+            ? NetworkManager.Instance.TeacherUsername
+            : PlayerPrefs.GetString("TeacherUsername", myUsername);
+
+        TMP_Text nameLabel = teacherNameText != null
+            ? teacherNameText
+            : teacherUserObject.transform.Find("Text (TMP) (6)")?.GetComponent<TMP_Text>();
+
+        if (nameLabel != null)
+        {
+            nameLabel.text = teacherName;
+        }
+
+        Image teacherAvatar = teacherUserObject.transform.Find("Image")?.GetComponent<Image>();
+        ApplyTeacherAvatarToImage(teacherAvatar);
+    }
+
+    private bool IsCurrentTeacherRow(string playerName)
+    {
+        bool isTeacher = NetworkManager.Instance != null
+            ? NetworkManager.Instance.TeacherId > 0
+            : PlayerPrefs.GetInt("TeacherId", 0) > 0;
+        if (!isTeacher) return false;
+
+        string teacherName = !string.IsNullOrEmpty(NetworkManager.Instance?.TeacherUsername)
+            ? NetworkManager.Instance.TeacherUsername
+            : PlayerPrefs.GetString("TeacherUsername", myUsername);
+
+        return string.Equals(playerName?.Trim(), teacherName?.Trim(), StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void ApplyTeacherAvatarToImage(Image targetImage)
+    {
+        if (targetImage == null) return;
+
+        if (NetworkManager.Instance != null && NetworkManager.Instance.TeacherAvatarSprite != null)
+        {
+            targetImage.sprite = NetworkManager.Instance.TeacherAvatarSprite;
+            targetImage.color = Color.white;
+        }
+        else if (teacherAvatarOptions != null && teacherAvatarOptions.Length > 0)
+        {
+            int avatarIndex = NetworkManager.Instance != null && NetworkManager.Instance.TeacherAvatarIndex >= 0
+                ? NetworkManager.Instance.TeacherAvatarIndex
+                : PlayerPrefs.GetInt("TeacherAvatarIndex", 0);
+
+            avatarIndex = Mathf.Clamp(avatarIndex, 0, teacherAvatarOptions.Length - 1);
+            if (teacherAvatarOptions[avatarIndex] != null)
+            {
+                targetImage.sprite = teacherAvatarOptions[avatarIndex];
+                targetImage.color = Color.white;
+            }
         }
     }
 
