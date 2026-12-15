@@ -25,9 +25,10 @@ public class LobbyController : MonoBehaviour
     private Color[] originalButtonColors = new Color[4];
 
     [Header("Màu Phản Hồi Đáp Án")]
-    public Color correctColor = new Color(0.18f, 0.80f, 0.44f, 1f); // Xanh lá
-    public Color wrongColor = new Color(0.91f, 0.30f, 0.24f, 1f);   // Đỏ
-    public Color dimmedColor = new Color(0.80f, 0.80f, 0.80f, 1f);  // Xám nhạt cho các nút không chọn
+    public Color correctColor = new Color(0.18f, 0.80f, 0.44f, 0.75f); // Xanh lá
+    public Color wrongColor = new Color(0.91f, 0.30f, 0.24f, 0.75f);   // Đỏ
+    public Color dimmedColor = new Color(0f, 0f, 0f, 0.35f);           // Tối nhẹ cho các nút không chọn
+    private Selectable.Transition[] originalTransitions = new Selectable.Transition[4];
 
     [Header("UI Câu Hỏi")]
     public TMP_Text txtQuestion;
@@ -90,13 +91,16 @@ public class LobbyController : MonoBehaviour
         NetworkManager.Instance.OnMessageReceived += HandleServerMessage;
         StartCoroutine(DelayGetLobby());
 
-        // Lưu lại màu gốc của 4 nút đáp án mà bạn đã chỉnh trên Unity Editor
+        // Lưu lại màu gốc và kiểu Transition của 4 nút đáp án
         for (int i = 0; i < 4; i++)
         {
             if (answerButtons[i] != null)
             {
                 Image btnImg = answerButtons[i].GetComponent<Image>();
                 if (btnImg != null) originalButtonColors[i] = btnImg.color;
+
+                Button btnComp = answerButtons[i].GetComponent<Button>();
+                if (btnComp != null) originalTransitions[i] = btnComp.transition;
             }
         }
     }
@@ -283,15 +287,22 @@ public class LobbyController : MonoBehaviour
                 answerButtons[i].SetActive(true);
 
                 Button btnComp = answerButtons[i].GetComponent<Button>();
-                if (btnComp != null) btnComp.interactable = true;
+                if (btnComp != null)
+                {
+                    btnComp.transition = originalTransitions[i];
+                    btnComp.interactable = true;
+                }
 
                 Image btnImg = answerButtons[i].GetComponent<Image>();
                 if (btnImg != null) btnImg.color = originalButtonColors[i];
+
+                Outline outline = answerButtons[i].GetComponent<Outline>();
+                if (outline != null) outline.enabled = false;
             }
         }
     }
 
-    // Đổi màu nút khi chọn đáp án hoặc khi có kết quả từ Server
+    // Đổi màu + viền Outline khi chọn đáp án: đúng -> xanh lá; sai -> đỏ ô đã chọn + xanh lá ô đúng
     private void HighlightAnswerButtons(int correctAnswerIndex, int selectedAnswerIndex)
     {
         int chosenIdx = selectedAnswerIndex - 1;
@@ -301,22 +312,55 @@ public class LobbyController : MonoBehaviour
             if (answerButtons[i] != null)
             {
                 Button btnComp = answerButtons[i].GetComponent<Button>();
-                if (btnComp != null) btnComp.interactable = false;
+                if (btnComp != null)
+                {
+                    btnComp.transition = Selectable.Transition.None;
+                    btnComp.interactable = false;
+                }
+
+                bool isCorrectOption = (i + 1 == correctAnswerIndex);
+                bool isChosenWrong = (i == chosenIdx && !isCorrectOption);
 
                 Image btnImg = answerButtons[i].GetComponent<Image>();
                 if (btnImg != null)
                 {
-                    if (i + 1 == correctAnswerIndex)
+                    if (isCorrectOption)
                     {
-                        btnImg.color = correctColor;
+                        btnImg.color = new Color(correctColor.r, correctColor.g, correctColor.b, 0.75f);
                     }
-                    else if (i == chosenIdx)
+                    else if (isChosenWrong)
                     {
-                        btnImg.color = wrongColor;
+                        btnImg.color = new Color(wrongColor.r, wrongColor.g, wrongColor.b, 0.75f);
                     }
                     else
                     {
-                        btnImg.color = dimmedColor;
+                        btnImg.color = new Color(dimmedColor.r, dimmedColor.g, dimmedColor.b, 0.35f);
+                    }
+                }
+
+                Outline outline = answerButtons[i].GetComponent<Outline>();
+                if (outline == null && (isCorrectOption || isChosenWrong))
+                {
+                    outline = answerButtons[i].AddComponent<Outline>();
+                }
+
+                if (outline != null)
+                {
+                    if (isCorrectOption)
+                    {
+                        outline.effectColor = new Color(0.18f, 1f, 0.44f, 1f);
+                        outline.effectDistance = new Vector2(4f, -4f);
+                        outline.enabled = true;
+                    }
+                    else if (isChosenWrong)
+                    {
+                        outline.effectColor = new Color(1f, 0.25f, 0.25f, 1f);
+                        outline.effectDistance = new Vector2(4f, -4f);
+                        outline.enabled = true;
+                    }
+                    else
+                    {
+                        outline.enabled = false;
                     }
                 }
             }
