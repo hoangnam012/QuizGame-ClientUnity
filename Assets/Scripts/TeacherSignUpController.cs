@@ -21,7 +21,7 @@ public class TeacherSignUpController : MonoBehaviour
     [Header("Server & Scene")]
     public string defaultServerIp = "127.0.0.1";
     public int serverPort = 8888;
-    public string loginSceneName = "SignUp"; // Trong dự án hiện tại, scene SignUp.unity đang chứa UI Đăng nhập
+    public string loginSceneName = "Login";
 
     private readonly object _lock = new object();
     private bool _signUpSuccess;

@@ -513,6 +513,7 @@ GameObject:
   - component: {fileID: 243962427}
   - component: {fileID: 243962426}
   - component: {fileID: 243962428}
+  - component: {fileID: 243962429}
   m_Layer: 5
   m_Name: Image (15)
   m_TagString: Untagged
@@ -633,6 +634,21 @@ MonoBehaviour:
           m_StringArgument: DaiSo
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &243962429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243962424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.95809287, g: 0.9924528, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 0
 --- !u!1 &297585930
 GameObject:
   m_ObjectHideFlags: 0
@@ -697,6 +713,7 @@ GameObject:
   - component: {fileID: 322222173}
   - component: {fileID: 322222172}
   - component: {fileID: 322222174}
+  - component: {fileID: 322222175}
   m_Layer: 5
   m_Name: Image (17)
   m_TagString: Untagged
@@ -817,6 +834,21 @@ MonoBehaviour:
           m_StringArgument: CanBacHai
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &322222175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322222170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.95809287, g: 0.9924528, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 0
 --- !u!1 &334637805
 GameObject:
   m_ObjectHideFlags: 0
@@ -1445,6 +1477,7 @@ GameObject:
   - component: {fileID: 827349893}
   - component: {fileID: 827349892}
   - component: {fileID: 827349894}
+  - component: {fileID: 827349895}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -1565,6 +1598,21 @@ MonoBehaviour:
           m_StringArgument: PhanSo
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &827349895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827349890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.95809287, g: 0.9924528, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 0
 --- !u!1 &872664109
 GameObject:
   m_ObjectHideFlags: 0
@@ -1992,6 +2040,7 @@ GameObject:
   - component: {fileID: 1212751834}
   - component: {fileID: 1212751833}
   - component: {fileID: 1212751835}
+  - component: {fileID: 1212751836}
   m_Layer: 5
   m_Name: Image (14)
   m_TagString: Untagged
@@ -2112,6 +2161,21 @@ MonoBehaviour:
           m_StringArgument: HonSo
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1212751836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1212751831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.95809287, g: 0.9924528, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 0
 --- !u!1 &1297910405
 GameObject:
   m_ObjectHideFlags: 0
@@ -2356,17 +2420,17 @@ MonoBehaviour:
   m_VerticalScrollbarEventHandler: {fileID: 0}
   m_LayoutGroup: {fileID: 0}
   m_ScrollSensitivity: 1
-  m_ContentType: 0
+  m_ContentType: 2
   m_InputType: 0
   m_AsteriskChar: 42
-  m_KeyboardType: 0
+  m_KeyboardType: 2
   m_LineType: 0
   m_HideMobileInput: 0
   m_HideSoftKeyboard: 0
-  m_CharacterValidation: 0
+  m_CharacterValidation: 2
   m_RegexValue: 
   m_GlobalPointSize: 14
-  m_CharacterLimit: 0
+  m_CharacterLimit: 6
   m_OnEndEdit:
     m_PersistentCalls:
       m_Calls: []
@@ -2617,6 +2681,7 @@ GameObject:
   - component: {fileID: 1804668829}
   - component: {fileID: 1804668828}
   - component: {fileID: 1804668830}
+  - component: {fileID: 1804668831}
   m_Layer: 5
   m_Name: Image (16)
   m_TagString: Untagged
@@ -2737,6 +2802,21 @@ MonoBehaviour:
           m_StringArgument: HinhHoc
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1804668831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804668826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.95809287, g: 0.9924528, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 0
 --- !u!1 &1866398823
 GameObject:
   m_ObjectHideFlags: 0
@@ -2845,6 +2925,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f56cba2b18273944389642e2f9655179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNavigation
+  btnTeacherLogout: {fileID: 0}
+  btnTeacherLogin: {fileID: 0}
 --- !u!4 &1894482119
 Transform:
   m_ObjectHideFlags: 0
@@ -2872,6 +2954,7 @@ GameObject:
   - component: {fileID: 1911181865}
   - component: {fileID: 1911181864}
   - component: {fileID: 1911181866}
+  - component: {fileID: 1911181867}
   m_Layer: 5
   m_Name: Image (18)
   m_TagString: Untagged
@@ -2992,6 +3075,21 @@ MonoBehaviour:
           m_StringArgument: SoNguyen
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1911181867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911181862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.95809287, g: 0.9924528, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 0
 --- !u!1 &2056544908
 GameObject:
   m_ObjectHideFlags: 0
@@ -3023,6 +3121,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomSetupController
   roomCodeInput: {fileID: 1566267734}
   selectedSubject: ToanHoc
+  subjectCards:
+  - {fileID: 827349894}
+  - {fileID: 1804668830}
+  - {fileID: 1212751835}
+  - {fileID: 322222174}
+  - {fileID: 243962428}
+  - {fileID: 1911181866}
+  selectedScale: 1.07
+  unselectedScale: 0.97
+  dimmedCardColor: {r: 0.55, g: 0.55, b: 0.55, a: 1}
 --- !u!4 &2056544910
 Transform:
   m_ObjectHideFlags: 0

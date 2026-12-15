@@ -33,6 +33,7 @@ public class NetworkManager : MonoBehaviour
 
     private void Awake()
     {
+        Application.runInBackground = true;
         if (Instance == null)
         {
             Instance = this;

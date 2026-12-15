@@ -48,7 +48,7 @@ public class CreateQuestionController : MonoBehaviour
     [Header("Tùy chọn UI phụ")]
     public TMP_Text teacherNameText;
     public TMP_Text statusText;
-    public string loginSceneName = "SignUp";
+    public string loginSceneName = "Login";
     public string mainSceneName = "MainScene";
 
     [Header("Avatar Giáo viên (tùy chọn)")]

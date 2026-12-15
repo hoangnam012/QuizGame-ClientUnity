@@ -39,6 +39,7 @@ public class LobbyController : MonoBehaviour
 
     // --- CỜ HIỆU QUẢN LÝ LUỒNG ---
     private bool isGameStarting = false;
+    private bool hasGameStarted = false;
     private bool hasNewData = false;
     private string[] pendingPlayers;
 
@@ -76,6 +77,11 @@ public class LobbyController : MonoBehaviour
         if (txtJoinCode != null)
         {
             txtJoinCode.text = currentRoomCode;
+        }
+
+        if (btnPlay != null)
+        {
+            btnPlay.SetActive(false);
         }
 
         UpdateTeacherBadge();
@@ -198,11 +204,18 @@ public class LobbyController : MonoBehaviour
         if (hasNewData)
         {
             hasNewData = false;
+            bool isHost = pendingPlayers != null && pendingPlayers.Length > 0 &&
+                          string.Equals(pendingPlayers[0].Trim(), myUsername?.Trim(), StringComparison.OrdinalIgnoreCase);
+            if (btnPlay != null)
+            {
+                btnPlay.SetActive(isHost && !hasGameStarted);
+            }
             UpdateLeaderboardUI(pendingPlayers, false);
         }
         else if (isGameStarting)
         {
             isGameStarting = false;
+            hasGameStarted = true;
             if (btnPlay != null) btnPlay.SetActive(false);
         }
         else if (hasNewQuestion)

@@ -33,7 +33,6 @@ public class FriendListUI : MonoBehaviour
         if (NetworkManager.Instance != null)
         {
             NetworkManager.Instance.OnMessageReceived += HandleServerMessage;
-            // Vừa mở màn hình lên là hỏi Server xem có những ai đang Online
             NetworkManager.Instance.SendPacket("GET_ONLINE_USERS");
         }
         
@@ -48,7 +47,6 @@ public class FriendListUI : MonoBehaviour
             {
                 NetworkManager.Instance.SendPacket("GET_ONLINE_USERS");
             }
-            // Cứ mỗi 2 giây gửi yêu cầu cập nhật một lần để đồng bộ tất cả các client
             yield return new WaitForSeconds(2f);
         }
     }
@@ -124,7 +122,7 @@ public class FriendListUI : MonoBehaviour
         foreach (string userEntry in users)
         {
             string trimmedEntry = userEntry.Trim();
-            if (string.IsNullOrEmpty(trimmedEntry)) continue;
+            if (string.IsNullOrEmpty(trimmedEntry)) continue; 
 
             string[] entryParts = trimmedEntry.Split('|');
             string cleanName = entryParts[0].Trim();

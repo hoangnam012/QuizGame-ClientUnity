@@ -15,7 +15,7 @@ public class TeacherLoginController : MonoBehaviour
     public string defaultServerIp = "127.0.0.1";
     public int serverPort = 8888;
     public string createQuestionSceneName = "CreateQuestion";
-    public string signUpSceneName = "Login"; // Trong dự án hiện tại, scene Login.unity đang chứa UI Đăng ký
+    public string signUpSceneName = "SignUp";
 
     private readonly object _lock = new object();
     private string _pendingError;
