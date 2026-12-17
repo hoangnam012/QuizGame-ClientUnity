@@ -2260,7 +2260,7 @@ MonoBehaviour:
   defaultServerIp: 127.0.0.1
   serverPort: 8888
   createQuestionSceneName: CreateQuestion
-  signUpSceneName: Login
+  signUpSceneName: SignUp
 --- !u!4 &1372337090
 Transform:
   m_ObjectHideFlags: 0

@@ -116,9 +116,12 @@ public class TeacherLoginController : MonoBehaviour
             string reason = message.Substring("TEACHER_LOGIN_FAIL:".Length).Trim();
             lock (_lock)
             {
-                _pendingError = reason == "INVALID_CREDENTIALS"
-                    ? "Sai tài khoản hoặc mật khẩu."
-                    : $"Đăng nhập thất bại: {reason}";
+                _pendingError = reason switch
+                {
+                    "INVALID_CREDENTIALS" => "Sai tài khoản hoặc mật khẩu.",
+                    "ALREADY_LOGGED_IN" => "Tài khoản này đang đăng nhập ở máy khác.",
+                    _ => $"Đăng nhập thất bại: {reason}"
+                };
             }
         }
     }

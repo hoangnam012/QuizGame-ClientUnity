@@ -6,6 +6,7 @@ public class SceneNavigation : MonoBehaviour
     [Header("Nút Giáo viên (tùy chọn ở SelectSubject)")]
     public GameObject btnTeacherLogout;
     public GameObject btnTeacherLogin;
+    public GameObject btnTeacherCreateQuestion;
 
     void Start()
     {
@@ -21,6 +22,24 @@ public class SceneNavigation : MonoBehaviour
         if (btnTeacherLogin != null)
         {
             btnTeacherLogin.SetActive(!isTeacher);
+        }
+
+        if (btnTeacherCreateQuestion != null)
+        {
+            btnTeacherCreateQuestion.SetActive(isTeacher);
+            if (isTeacher)
+            {
+                UnityEngine.UI.Button btn = btnTeacherCreateQuestion.GetComponent<UnityEngine.UI.Button>();
+                if (btn == null)
+                {
+                    btn = btnTeacherCreateQuestion.AddComponent<UnityEngine.UI.Button>();
+                }
+                if (btn.onClick.GetPersistentEventCount() == 0)
+                {
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(() => ChuyenScene("CreateQuestion"));
+                }
+            }
         }
     }
 

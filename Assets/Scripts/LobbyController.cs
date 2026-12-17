@@ -54,6 +54,7 @@ public class LobbyController : MonoBehaviour
     private float currentTimer = 0f;
     private float currentTimerDuration = 10f;
     private bool isTimerRunning = false;
+    private bool isLeaderboardTimer = false;
     private bool hasAnswerResult = false;
     private int correctIndexToReveal = -1;
     private int mySelectedAnswerIndex = -1;
@@ -200,9 +201,15 @@ public class LobbyController : MonoBehaviour
                 isTimerRunning = false;
             }
 
-            if (timerSlider != null) timerSlider.value = currentTimerDuration > 0f ? currentTimer / currentTimerDuration : 0f;
-            if (txtTimer != null) txtTimer.text = Mathf.CeilToInt(currentTimer).ToString();
-            if (txtLeaderboardTimer != null) txtLeaderboardTimer.text = Mathf.CeilToInt(currentTimer).ToString();
+            if (isLeaderboardTimer)
+            {
+                if (txtLeaderboardTimer != null) txtLeaderboardTimer.text = Mathf.CeilToInt(currentTimer).ToString();
+            }
+            else
+            {
+                if (timerSlider != null) timerSlider.value = currentTimerDuration > 0f ? currentTimer / currentTimerDuration : 0f;
+                if (txtTimer != null) txtTimer.text = Mathf.CeilToInt(currentTimer).ToString();
+            }
         }
 
         if (hasNewData)
@@ -238,6 +245,7 @@ public class LobbyController : MonoBehaviour
 
             currentTimerDuration = questionSeconds;
             currentTimer = questionSeconds;
+            isLeaderboardTimer = false;
             isTimerRunning = true;
             mySelectedAnswerIndex = -1;
 
@@ -270,6 +278,7 @@ public class LobbyController : MonoBehaviour
 
             currentTimerDuration = 5f;
             currentTimer = 5f;
+            isLeaderboardTimer = true;
             isTimerRunning = true;
 
             string[] playersWithScores = pendingLeaderboardData.Split('|');
